@@ -116,7 +116,7 @@ function startRound() {
   const deck = shuffle(createDeck());
   G.round++; G.startingPlayer = 1 - G.startingPlayer; G.currentPlayer = G.startingPlayer;
   G.players = G.players.map(p => newPlayer(p.total));
-  G.players.forEach(p => { p.hand = deck.splice(0, 11); p.stash = deck.splice(0, 11); });
+  G.players.forEach(p => { p.hand = deck.splice(0, 15); p.stash = deck.splice(0, 11); });
   G.drawPile = deck; G.discardPile = []; G.melds = {}; G.roundResult = null;
   G.turn = { mustUse: null }; G.phase = 'handover'; G.status = 'inRound';
   return res(true, `Round ${G.round} begins. ${pname(G.currentPlayer)} goes first.`);
